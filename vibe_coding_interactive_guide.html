@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 心法與實踐互動指南</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased leading-relaxed min-h-screen flex flex-col">
+
+<!-- Chosen Palette: Warm Neutral & Accent Indigo (Warm Stone background bg-stone-50, primary indigo-600, amber-500 accents, emerald-600 success) -->
+
+<!-- Application Structure Plan:
+     1. Hero & Value Proposition: Core concept summary and AI accelerator mindset.
+     2. Mindset Shift Selector: Interactive comparative cards allowing users to contrast traditional vs Vibe Coding approach.
+     3. 4-Step Interactive Methodology: Interactive stepper detailing Observation, Definition, Dialogue, and Iteration with checklists.
+     4. Pain Point & Time Saved Calculator: Interactive ROI simulator estimating weekly time savings using Chart.js visualizations.
+     5. Vibe Prompt Builder: Hands-on interactive tool enabling users to generate actionable starter prompts based on their real friction points.
+     6. Video Timestamps & Summary: Structured presentation outline with one-click copy capability.
+     This structure transforms static advice into an action-oriented practical toolkit.
+-->
+
+<!-- Visualization & Content Choices:
+     - Mindset Switcher: HTML/CSS interactive toggle -> Highlighting friction-driven development.
+     - 4-Step Stepper: Tabbed interface -> Explaining detailed steps (Observe, Define, Dialogue, Iterate) without vertical visual overload.
+     - Chart 1 (Chart.js Bar): Comparing traditional dev vs Vibe Coding MVP dev cycle timeline -> Visualizing speed gain.
+     - Pain Point ROI Calculator (JS logic + Chart.js Donut): Interactive slider calculating weekly saved hours -> Personalizing value proposition.
+     - Prompt Generator (Dynamic JS Form): User inputs friction point -> Output copyable LLM system prompt -> Direct execution.
+     - Visual Icons: Pure Unicode symbols and clean HTML badges -> Ensuring NO SVG graphics used.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-stone-900/90 backdrop-blur-md text-stone-100 border-b border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl">⚡</span>
+                <span class="font-bold text-lg tracking-tight text-amber-400">Vibe Coding</span>
+                <span class="text-xs bg-stone-800 text-stone-300 px-2 py-0.5 rounded border border-stone-700 hidden sm:inline">實踐指南</span>
+            </div>
+            <nav class="flex space-x-1 sm:space-x-4 text-xs sm:text-sm font-medium">
+                <a href="#mindset" class="px-2 py-1 hover:text-amber-400 transition-colors">核心思維</a>
+                <a href="#steps" class="px-2 py-1 hover:text-amber-400 transition-colors">實踐四步驟</a>
+                <a href="#calculator" class="px-2 py-1 hover:text-amber-400 transition-colors">效益試算</a>
+                <a href="#generator" class="px-2 py-1 hover:text-amber-400 transition-colors">Prompt 生成器</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-12">
+
+        <!-- Hero Banner Section -->
+        <section class="bg-gradient-to-br from-stone-900 via-stone-800 to-indigo-950 text-white rounded-2xl p-6 sm:p-10 shadow-xl border border-stone-700">
+            <div class="max-w-3xl space-y-4">
+                <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full border border-amber-500/30">
+                    <span>💡 自然語言協同開發方法論</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                    Vibe Coding 心法：用對話讓想法變程式
+                </h1>
+                <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                    Vibe Coding 的起點不是「空想創意」，而是「真實摩擦」。本互動指南將協助您釐清如何精確定位日常工作痛點，並透過與 AI 的高效對話，快速建立可運作的解決方案。
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4 text-xs text-stone-400">
+                    <div class="flex items-center gap-1.5 bg-stone-800/80 px-3 py-1.5 rounded-lg border border-stone-700">
+                        <span class="text-amber-400">🚀</span> 痛點驅動開發
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-stone-800/80 px-3 py-1.5 rounded-lg border border-stone-700">
+                        <span class="text-amber-400">🎯</span> AI 為加速器非方向盤
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-stone-800/80 px-3 py-1.5 rounded-lg border border-stone-700">
+                        <span class="text-amber-400">🔄</span> 敏捷 MVP 快速迭代
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Mindset Shift (思維轉變診斷區) -->
+        <section id="mindset" class="bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+            <div>
+                <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Section 1</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">核心思維：從創意導向到痛點驅動</h2>
+                <p class="text-stone-600 text-sm mt-2">
+                    本區塊展示面對 AI 開發時常見的思考誤區與正確心態轉換。好的 Vibe Coding 專案始於對「日常重複與煩躁任務」的敏銳觀察，而非空泛盲目地尋求 AI 應用。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Wrong Mindset Card -->
+                <div class="bg-rose-50/60 rounded-xl p-5 border border-rose-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">❌ 盲目追逐技術的常見問法</span>
+                        <span class="text-xl">⚠️</span>
+                    </div>
+                    <h3 class="font-bold text-rose-950 text-base">「AI 可以做什麼？我該做什麼樣的 App？」</h3>
+                    <ul class="text-xs text-rose-800/90 space-y-2 list-disc list-inside leading-relaxed">
+                        <li>起點為抽象技術邊界，缺乏真實使用者需求。</li>
+                        <li>容易陷入開發規格過度膨脹，最終無法落地的困境。</li>
+                        <li>將 AI 當作引導專案的方向盤，喪失主導問題核心能力。</li>
+                    </ul>
+                </div>
+
+                <!-- Correct Mindset Card -->
+                <div class="bg-emerald-50/60 rounded-xl p-5 border border-emerald-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">⭕ 痛點驅動 (Friction-Driven) 正確問法</span>
+                        <span class="text-xl">🎯</span>
+                    </div>
+                    <h3 class="font-bold text-emerald-950 text-base">「我現在被什麼卡住？哪件事最重複、耗時？」</h3>
+                    <ul class="text-xs text-emerald-800/90 space-y-2 list-disc list-inside leading-relaxed">
+                        <li>起點為生活或工作中具體的障礙、負擔與不便利。</li>
+                        <li>目標明確、範疇可控，能迅速驗證成果。</li>
+                        <li>明確將 AI 定位為解決問題的「加速器」，保有領域知識主導權。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Golden Quote Box -->
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
+                <div class="flex items-start gap-3">
+                    <span class="text-amber-600 text-xl font-bold">💡</span>
+                    <p class="text-xs sm:text-sm text-amber-900 font-medium">
+                        <strong>定位核心總結：</strong> AI 應作為協助你快速越過技術門檻、解決特定領域痛點的「加速器 (Accelerator)」，而非決定產品價值與邏輯的方向盤 (Steering Wheel)。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: 4-Step Methodology Guide (實踐四步驟互動導覽) -->
+        <section id="steps" class="bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+            <div>
+                <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Section 2</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">Vibe Coding 實踐四步驟</h2>
+                <p class="text-stone-600 text-sm mt-2">
+                    請點擊下方四個步驟頁籤，深入探索從察覺痛點到透過自然語言對話生成 MVP 的實務執行細節。
+                </p>
+            </div>
+
+            <!-- Step Navigation Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-stone-200 pb-2">
+                <button onclick="switchStep(1)" id="tab-step-1" class="step-tab flex flex-col items-center p-3 rounded-lg border text-xs font-bold transition-all bg-indigo-50 border-indigo-600 text-indigo-700">
+                    <span class="text-lg mb-1">🔍 步驟一</span>
+                    <span>觀察生活 / 工作</span>
+                </button>
+                <button onclick="switchStep(2)" id="tab-step-2" class="step-tab flex flex-col items-center p-3 rounded-lg border text-xs font-bold transition-all bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100">
+                    <span class="text-lg mb-1">🎯 步驟二</span>
+                    <span>定義問題與範疇</span>
+                </button>
+                <button onclick="switchStep(3)" id="tab-step-3" class="step-tab flex flex-col items-center p-3 rounded-lg border text-xs font-bold transition-all bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100">
+                    <span class="text-lg mb-1">💬 步驟三</span>
+                    <span>對話生成 MVP</span>
+                </button>
+                <button onclick="switchStep(4)" id="tab-step-4" class="step-tab flex flex-col items-center p-3 rounded-lg border text-xs font-bold transition-all bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100">
+                    <span class="text-lg mb-1">🔄 步驟四</span>
+                    <span>真實測試與迭代</span>
+                </button>
+            </div>
+
+            <!-- Step Dynamic Content Panels -->
+            <div id="step-panels" class="bg-stone-50/70 p-5 rounded-xl border border-stone-200">
+                <!-- Content Panel Step 1 -->
+                <div id="panel-step-1" class="step-panel space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+                        <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">1</span>
+                            察覺日常摩擦 (Friction Observation)
+                        </h3>
+                        <span class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full font-medium">起點階段</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        仔細察覺每天工作或日常中最讓人煩躁、耗時的重複性任務。記錄下那些「如果能自動化該有多好」的微小卡頓瞬間。
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-indigo-900 block">📌 具體觀察範例：</span>
+                            <p class="text-stone-600">每天需要手動抓取多個網頁資料貼到 Excel 表格、手動重新格式化 API 輸出、或是手動計算跨平台數據。</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-indigo-900 block">⚡ 實踐建議：</span>
+                            <p class="text-stone-600">建立「痛點清單日誌」，連續三天記錄每次感到厭煩或耗時超過 15 分鐘的重複操作，評估投資自動化的價值。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Panel Step 2 -->
+                <div id="panel-step-2" class="step-panel hidden space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+                        <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">2</span>
+                            精確定義問題與範疇 (Scope Definition)
+                        </h3>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-medium">關鍵聚焦</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        越具體越好！清楚鎖定特定的應用情境與目標，明確界定「輸入 (Input)」與「預期輸出 (Output)」，避免需求無限膨脹。
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-amber-900 block">🎯 輸入與輸出明確化：</span>
+                            <p class="text-stone-600">明確說明：「我會給予 CSV 檔，系統需要產出按日期排序並計算總和的 HTML 報表與圖表」。</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-amber-900 block">🛑 設定不做的範疇 (Non-Goals)：</span>
+                            <p class="text-stone-600">第一版本先不考慮使用者登入、資料庫連線或複雜 UI，優先專注於解開最核的運算與呈現邏輯。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Panel Step 3 -->
+                <div id="panel-step-3" class="step-panel hidden space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+                        <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">3</span>
+                            多輪對話與 MVP 生成 (Dialogue & MVP)
+                        </h3>
+                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-medium">執行核心</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        使用自然語言與 AI 進行多輪漸進式對話。先建構極簡版本（MVP），再透過追加需求逐步補全功能。
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-emerald-900 block">💬 漸進式 Prompt 策略：</span>
+                            <p class="text-stone-600">不要一次要求完整系統。先讓 AI 寫出資料處理邏輯，確認正確後，再請 AI 加上介面呈現。</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-emerald-900 block">🛠️ 錯誤處理法：</span>
+                            <p class="text-stone-600">若執行出現 Bug，直接複製瀏覽器 Console 或 terminal 的 Error Log 丟回給 AI，讓 AI 自行定位修正。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Panel Step 4 -->
+                <div id="panel-step-4" class="step-panel hidden space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+                        <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                            <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">4</span>
+                            真實場景測試與迭代 (Test & Refine)
+                        </h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full font-medium">長久實用</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        將生成的 MVP 工具直接投入真實日常工作情境中測試，記錄實際遇到的邊界條件 (Edge Cases)，並持續反饋給 AI 調整調校。
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-blue-900 block">🧪 真實資料驗證：</span>
+                            <p class="text-stone-600">使用真實而非假資料測試，觀察極端數值、缺失值或異常格式對程式的影響並進行修補。</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1">
+                            <span class="font-bold text-blue-900 block">📈 閉環優化：</span>
+                            <p class="text-stone-600">工具只需滿足自身或特定團隊的需求即可，無須過度工程化，保持輕巧可持續修改。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Time Investment & ROI Calculator (開發效益比較與試算) -->
+        <section id="calculator" class="bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+            <div>
+                <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Section 3</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">開發效率分析與效益試算</h2>
+                <p class="text-stone-600 text-sm mt-2">
+                    透過傳統開發模式與 Vibe Coding 模式的數據對比，評估引進痛點驅動自然語言協作帶來的時間節省效益。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Visual Chart Container -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold text-stone-500 uppercase tracking-wide text-center">MVP 開發週期小時對比 (估計)</h3>
+                    <div class="chart-container">
+                        <canvas id="devComparisonChart"></canvas>
+                    </div>
+                    <p class="text-xs text-stone-500 text-center">數據反映輕量小工具開發時，AI 消除語法障礙後的開發時數變化。</p>
+                </div>
+
+                <!-- Dynamic Calculator Widget -->
+                <div class="bg-stone-50 p-6 rounded-xl border border-stone-200 space-y-5">
+                    <h3 class="text-base font-bold text-stone-900 flex items-center gap-2">
+                        <span>⏱️</span> 痛點自動化時間 ROI 試算器
+                    </h3>
+
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div>
+                            <label class="block text-stone-700 font-medium mb-1" for="task-hours">
+                                每週花費在重複性/繁瑣任務的時間：<span id="hours-val" class="text-indigo-600 font-bold text-base">5</span> 小時
+                            </label>
+                            <input type="range" id="task-hours" min="1" max="20" value="5" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="calculateROI()">
+                        </div>
+
+                        <div>
+                            <label class="block text-stone-700 font-medium mb-1" for="automation-rate">
+                                預估 Vibe Coding 工具自動化比例：<span id="rate-val" class="text-emerald-600 font-bold text-base">70</span>%
+                            </label>
+                            <input type="range" id="automation-rate" min="30" max="95" value="70" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" oninput="calculateROI()">
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Output Box -->
+                    <div class="bg-white p-4 rounded-lg border border-stone-200 space-y-2 text-center">
+                        <span class="text-xs text-stone-500 block">預計每年可省下的寶貴時間</span>
+                        <div class="text-2xl sm:text-3xl font-black text-indigo-600">
+                            約 <span id="saved-hours">182</span> 小時 / 年
+                        </div>
+                        <span class="text-xs text-emerald-700 font-medium block" id="saved-days">
+                            相當於多出 22.7 個工作天！
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Vibe Prompt Generator (Vibe Prompt 生成器) -->
+        <section id="generator" class="bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+            <div>
+                <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Section 4</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">🛠️ Vibe Coding 開場 Prompt 生成器</h2>
+                <p class="text-stone-600 text-sm mt-2">
+                    填寫您的日常卡痛點與預期目標，系統將依照 Vibe Coding 心法結構（背景+痛點+輸入/輸出+邊界）為您組合出優化的 AI 開場 Prompt。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Inputs Form -->
+                <div class="space-y-4 text-xs sm:text-sm">
+                    <div>
+                        <label class="block font-medium text-stone-700 mb-1" for="input-role">1. 你的角色與領域 (Context)</label>
+                        <input type="text" id="input-role" placeholder="例如：數據分析師 / 內容創作者 / 行政專員" class="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block font-medium text-stone-700 mb-1" for="input-friction">2. 目前最煩躁卡住的具體痛點 (Friction)</label>
+                        <input type="text" id="input-friction" placeholder="例如：每天要手動將 CSV 數據轉為繁體中文並計算各類別總額" class="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block font-medium text-stone-700 mb-1" for="input-io">3. 輸入 (Input) 與 預期產出 (Output)</label>
+                        <input type="text" id="input-io" placeholder="例如：輸入為 data.csv，輸出為單頁 HTML 包含表格與圖表" class="w-full px-3 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+
+                    <button onclick="generatePrompt()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-lg shadow-sm transition-colors text-xs sm:text-sm">
+                        ⚡ 生成 Vibe Coding AI Prompt
+                    </button>
+                </div>
+
+                <!-- Generated Prompt Output Area -->
+                <div class="bg-stone-900 text-stone-100 p-4 rounded-xl border border-stone-800 flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-stone-400 mb-2 border-b border-stone-800 pb-2">
+                            <span>產出的 Prompt 預覽</span>
+                            <span class="text-amber-400 font-mono">MVP Starter</span>
+                        </div>
+                        <pre id="prompt-result" class="text-xs text-stone-300 whitespace-pre-wrap font-mono leading-relaxed h-48 overflow-y-auto">
+請填寫左側欄位並點擊生成，此處將自動產生專屬提示詞...
+                        </pre>
+                    </div>
+
+                    <button onclick="copyPrompt()" class="w-full bg-stone-800 hover:bg-stone-700 text-amber-400 border border-stone-700 font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-2 transition-colors">
+                        <span>📋</span> <span id="copy-text">複製 Prompt 至剪貼簿</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Video Description & Timestamps (章節結構與備註欄應用) -->
+        <section class="bg-white rounded-xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+            <div>
+                <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Section 5</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-stone-900 mt-1">YouTube / 簡報章節時間標籤 (Timestamp)</h2>
+                <p class="text-stone-600 text-sm mt-2">
+                    若將此心法內容製作為教學影片或簡報分享，以下提供已整理好的標準時間軸，可直接用於描述欄或簡報目錄：
+                </p>
+            </div>
+
+            <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 relative">
+                <pre id="timestamp-block" class="text-xs sm:text-sm font-mono text-stone-800 leading-relaxed">
+00:00 Vibe Coding 心法：用對話讓想法變程式
+00:30 核心觀念：起點不是創意，而是真實摩擦
+01:15 關鍵提問：尋找最重複、最麻煩的痛點
+02:10 心法四步驟：觀察、定義、對話、測試優化
+03:30 總結：讓 AI 成為加速器，而不是方向盤
+                </pre>
+                <button onclick="copyTimestamps()" class="mt-3 bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold py-1.5 px-3 rounded flex items-center gap-1.5 transition-colors">
+                    <span>📋</span> <span id="copy-time-text">複製時間標籤</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 text-xs py-6 border-t border-stone-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-amber-400 font-bold">Vibe Coding 實踐指南</span>
+                <span>• 痛點驅動，自然語言協作</span>
+            </div>
+            <p>單頁互動應用程式 (SPA) • 專為高效率思考與實務落地設計</p>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript for Interactivity -->
+    <script>
+        // 1. Step Tab Switching Logic
+        function switchStep(stepNum) {
+            // Update tab styles
+            for (let i = 1; i <= 4; i++) {
+                const tab = document.getElementById(`tab-step-${i}`);
+                const panel = document.getElementById(`panel-step-${i}`);
+                
+                if (i === stepNum) {
+                    tab.className = "step-tab flex flex-col items-center p-3 rounded-lg border text-xs font-bold transition-all bg-indigo-50 border-indigo-600 text-indigo-700 shadow-sm";
+                    panel.classList.remove('hidden');
+                } else {
+                    tab.className = "step-tab flex flex-col items-center p-3 rounded-lg border text-xs font-bold transition-all bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100";
+                    panel.classList.add('hidden');
+                }
+            }
+        }
+
+        // 2. ROI Calculator Logic
+        function calculateROI() {
+            const hours = parseFloat(document.getElementById('task-hours').value);
+            const rate = parseFloat(document.getElementById('automation-rate').value) / 100;
+
+            document.getElementById('hours-val').innerText = hours;
+            document.getElementById('rate-val').innerText = Math.round(rate * 100);
+
+            // Weekly saved hours = hours * rate
+            const weeklySaved = hours * rate;
+            const yearlySaved = Math.round(weeklySaved * 52);
+            const workingDaysSaved = (yearlySaved / 8).toFixed(1);
+
+            document.getElementById('saved-hours').innerText = yearlySaved;
+            document.getElementById('saved-days').innerText = `相當於多出 ${workingDaysSaved} 個工作天！`;
+        }
+
+        // 3. Vibe Prompt Generator
+        function generatePrompt() {
+            const role = document.getElementById('input-role').value.trim() || "數據分析與行政專員";
+            const friction = document.getElementById('input-friction').value.trim() || "每天需要手動整理並格式化 CSV 數據，耗時且易錯";
+            const io = document.getElementById('input-io').value.trim() || "輸入：CSV 檔案；產出：乾淨的 HTML 統計表格與圖表";
+
+            const generatedText = `你是一位資深的軟體架構師與全端開發專家。請協助我運用 Vibe Coding 方法建構最小可行性產品 (MVP)。
+
+【背景與角色】：
+我是一名「${role}」。
+
+【遇到的真實痛點與摩擦】：
+${friction}
+
+【核心需求與規格】：
+${io}
+
+【開發執行原則】：
+1. 請先產出一個最簡化、可直接運作的 MVP（單一 HTML/JS 檔案）。
+2. 不要引入過於複雜的後端資料庫或認證架構，專注解決上述核心痛點。
+3. 程式碼請附帶清晰註解，並在開頭簡述執行方式。`;
+
+            document.getElementById('prompt-result').innerText = generatedText;
+        }
+
+        // 4. Copy Prompt Helper
+        function copyPrompt() {
+            const text = document.getElementById('prompt-result').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const copyBtnText = document.getElementById('copy-text');
+                copyBtnText.innerText = "已成功複製！";
+                setTimeout(() => {
+                    copyBtnText.innerText = "複製 Prompt 至剪貼簿";
+                }, 2000);
+            });
+        }
+
+        // 5. Copy Timestamps Helper
+        function copyTimestamps() {
+            const text = document.getElementById('timestamp-block').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btnText = document.getElementById('copy-time-text');
+                btnText.innerText = "已複製！";
+                setTimeout(() => {
+                    btnText.innerText = "複製時間標籤";
+                }, 2000);
+            });
+        }
+
+        // 6. Chart.js Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('devComparisonChart').getContext('2d');
+            
+            // Chart.js Configuration
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['規格釐清', '環境搭建', '核心邏輯開發', 'UI/介面修飾', '測試除錯 (Debug)'],
+                    datasets: [
+                        {
+                            label: '傳統開發模式 (小時)',
+                            data: [4, 3, 12, 8, 6],
+                            backgroundColor: 'rgba(168, 162, 158, 0.7)', // Stone 400
+                            borderColor: 'rgba(120, 113, 108, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Vibe Coding 模式 (小時)',
+                            data: [1, 0.2, 1.5, 1, 1],
+                            backgroundColor: 'rgba(79, 70, 229, 0.85)', // Indigo 600
+                            borderColor: 'rgba(67, 56, 202, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Noto Sans TC', sans-serif",
+                                    size: 11
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw} 小時`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '花費時間 (小時)',
+                                font: { size: 11 }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 10 }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Trigger initial calculation
+            calculateROI();
+        });
+    </script>
+</body>
+</html>
